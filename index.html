@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>New Year Surprise ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1s ease;
+  text-align:center;
+  padding:40px 20px;
+}
+
+.page.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+button{
+  padding:12px 25px;
+  margin-top:30px;
+  font-size:1rem;
+  border:none;
+  border-radius:25px;
+  background:#ff5fa2;
+  color:white;
+  cursor:pointer;
+}
+
+.heartbeat{
+  animation:beat 1.2s infinite;
+}
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+}
+
+#page1{
+  background:linear-gradient(120deg,#ff9a9e,#fad0c4);
+}
+
+#page2{background:rgb(55, 43, 55);}
+#fireworks{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+}
+
+.photo-frame{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:60vh;
+  overflow:hidden;
+}
+
+.photo-frame img{
+  max-width:85%;
+  border-radius:18px;
+  animation:beat 2s infinite;
+  opacity:0;
+  filter:blur(12px);
+  transform:translateX(80px);
+  transition:opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease;
+}
+
+.photo-frame img.active{
+  opacity:1;
+  filter:blur(0);
+  transform:translateX(0);
+}
+
+.photo-frame img.from-left{
+  transform:translateX(-80px);
+}
+
+#page4{
+  background:radial-gradient(circle,#ff4d6d,#000);
+}
+.love-text{
+  font-size:2.2rem;
+  margin-top:30vh;
+  animation:beat 1.5s infinite;
+}
+
+#page5{
+  background:linear-gradient(120deg,#000,#1a1a1a);
+}
+
+.video-box{
+  margin-top:10vh;
+  display:flex;
+  justify-content:center;
+}
+
+.video-box video{
+  width:80%;
+  max-width:220px;
+  border-radius:18px;
+  box-shadow:0 0 30px rgba(255,95,162,0.6);
+}
+
+.name span{
+  display:inline-block;
+  font-size:2.5rem;
+  animation:explode 2s infinite;
+}
+@keyframes explode{
+  0%{transform:translate(0) scale(1);opacity:1}
+  50%{transform:translate(var(--x),var(--y)) scale(1.8)}
+  100%{transform:translate(0) scale(1);opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 BACKGROUND MUSIC (ADDED, NOTHING CUT) -->
+<audio id="bgMusic" loop>
+  <source src="song/song.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<section id="page1" class="page active">
+  <h1 class="heartbeat">Hey Bestie ❤️</h1>
+  <p>You are my favourite part of every year</p>
+  <button onclick="goToPage(2)">Open Surprise 🎁</button>
+</section>
+
+<section id="page2" class="page">
+  <canvas id="fireworks"></canvas>
+
+  <h1 class="heartbeat name">
+    <span style="--x:-40px;--y:-60px">B</span>
+    <span style="--x:30px;--y:-50px">E</span>
+    <span style="--x:-20px;--y:40px">S</span>
+    <span style="--x:40px;--y:30px">T</span>
+    <span style="--x:-30px;--y:-40px">I</span>
+    <span style="--x:30px;--y:50px">E</span>
+  </h1>
+
+  <p style="max-width:600px;margin:30px auto;line-height:1.8">
+    DEAR BUBU ❤️<br><br>
+    Thank you for being my constant support, my laughter in tough days,<br>
+  and my strength when I felt low.<br><br>
+  May this New Year bring you endless happiness, success<br>
+  and everything your heart truly deserves.<br><br>
+  No matter what changes, our bond will always stay the same.<br>
+  Happy New Year, Bestie 🎉✨<br><br>
+  <span style="color:#ff99cc; font-style:italic;">
+  – FROM SOMEONE WHO CARE A LOT ❤️
+    HAPPY NEW YEAR MERI JAAN  🎉✨
+  </p>
+
+  <button onclick="goToPage(3)">Happy Memories 📸</button>
+</section>
+
+<section id="page3" class="page">
+  <h1 class="heartbeat">Happy Memories ❤️</h1>
+  <div class="photo-frame">
+    <img id="slide" class="active" src="images/photo1.jpg.jpeg">
+  </div>
+  <button onclick="goToPage(4)">One More Surprise 💌</button>
+</section>
+
+<section id="page4" class="page">
+  <h1 class="love-text">I ❤️ YOU THEODORE</h1>
+  <p>Tum meri life ka sabse khoobsurat hissa hoo ✨</p>
+  <button onclick="goToPage(5)">Final Surprise 🎥</button>
+</section>
+
+<section id="page5" class="page">
+  <h1 class="heartbeat">Special Video For You ❤️</h1>
+  <P>HAPPY BIRTHDAY MERI JAAN</P>
+  <div class="video-box">
+    <video controls>
+      <source src="video/video.mp4.mp4" type="video/mp4">
+    </video>
+  </div>
+  <button onclick="goToPage(1)">Restart 🔁</button>
+</section>
+
+<script>
+function goToPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+
+  if(n===2){
+    const m=document.getElementById("bgMusic");
+    if(m && m.paused){
+      m.volume=0.6;
+      m.play();
+    }
+  }
+}
+
+/* SLIDESHOW */
+const images=[
+  "images/photo1.jpg.jpeg",
+  "images/photo2.jpg.jpeg",
+  "images/photo3.jpg.jpeg",
+  "images/photo4.jpg.jpeg",
+  "images/photo5.jpg.jpeg",
+  "images/photo6.jpg.jpeg",
+  "images/photo7.jpg.jpeg"
+];
+let si=0,dir=1;
+setInterval(()=>{
+  const img=document.getElementById("slide");
+  if(!img) return;
+  img.classList.remove("active","from-left");
+  si=(si+1)%images.length;
+  dir*=-1;
+  img.src=images[si];
+  if(dir<0) img.classList.add("from-left");
+  setTimeout(()=>img.classList.add("active"),50);
+},3000);
+
+/* ===== SLOW-MOTION DIWALI FIREWORKS ===== */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+window.onresize=()=>{
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+};
+
+let particles=[];
+const colors=["#ffae00","#ff004c","#00e5ff","#a855f7","#ffffff"];
+const SLOW=0.4;
+
+function anar(){
+  const x=Math.random()*canvas.width;
+  const y=canvas.height-5;
+  for(let i=0;i<100;i++){
+    const a=Math.random()*Math.PI*2;
+    const s=(Math.random()*3+2)*SLOW;
+    particles.push({
+      x,y,
+      vx:Math.cos(a)*s,
+      vy:-Math.random()*6*SLOW-1,
+      life:160,
+      c:colors[Math.floor(Math.random()*colors.length)]
+    });
+  }
+}
+
+function skyBlast(){
+  const x=Math.random()*canvas.width;
+  const y=Math.random()*canvas.height*0.5;
+  for(let i=0;i<180;i++){
+    const a=Math.random()*Math.PI*2;
+    const s=(Math.random()*6)*SLOW;
+    particles.push({
+      x,y,
+      vx:Math.cos(a)*s,
+      vy:Math.sin(a)*s,
+      life:180,
+      c:colors[Math.floor(Math.random()*colors.length)]
+    });
+  }
+}
+
+setInterval(anar,500);
+setInterval(skyBlast,1000);
+
+function animate(){
+  ctx.fillStyle="rgba(0,0,0,0.15)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vy+=0.02;
+    p.life--;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,3,0,Math.PI*2);
+    ctx.fillStyle=p.c;
+    ctx.shadowBlur=20;
+    ctx.shadowColor=p.c;
+    ctx.fill();
+    ctx.shadowBlur=0;
+
+    if(p.life<=0) particles.splice(i,1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* AUTOPLAY ON FIRST CLICK (SAFE) */
+document.addEventListener("click",()=>{
+  const music=document.getElementById("bgMusic");
+  if(music && music.paused){
+    music.volume=0.6;
+    music.play();
+  }
+},{once:true});
+</script>
+
+</body>
+</html>
